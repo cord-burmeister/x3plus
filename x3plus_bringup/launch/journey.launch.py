@@ -20,7 +20,7 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, LogI
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_xml.launch_description_sources import XMLLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
+from launch.substitutions import EqualsSubstitution, LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 import socket
@@ -50,7 +50,7 @@ def generate_launch_description() -> LaunchDescription:
 	robot_name = LaunchConfiguration("robot_name")
 	mode = LaunchConfiguration("mode")
 	use_case = LaunchConfiguration("use_case")
-	use_localization = LaunchConfiguration("use_localization")
+	use_localization_mode = LaunchConfiguration("use_localization_mode")
 
 
 
@@ -71,7 +71,7 @@ def generate_launch_description() -> LaunchDescription:
 			description="Use case for the robot: drive, slam, explore, explore-lite, explore-roadmap, explore-frontier.",
 		),
 		DeclareLaunchArgument(
-			"use_localization",
+			"use_localization_mode",
 			default_value="ground-truth",
 			description="Which localization to use: ground-truth, wheel.",
 		),
@@ -141,7 +141,7 @@ def generate_launch_description() -> LaunchDescription:
 		OpaqueFunction(
             function=lambda context: validate_enum_arg(
                 context,
-                'use_localization',
+                'use_localization_mode',
                 ['ground-truth', 'wheel']
             )
         ),
@@ -166,7 +166,7 @@ def generate_launch_description() -> LaunchDescription:
 
 		# endregion
 
-		#region Include handling different localization launch files based on the use_localization argument
+		#region Include handling different localization launch files based on the use_localization_mode argument
 
 		IncludeLaunchDescription(
 			PythonLaunchDescriptionSource(
@@ -180,10 +180,10 @@ def generate_launch_description() -> LaunchDescription:
 				"use_sim_time": LaunchConfiguration("use_sim_time"),
 			}.items(),
 			condition=IfCondition(
-				PythonExpression(["'", mode, "' in ['simulation', 'companion', 'hil', 'robot']",
-                      	" and ",
-					"('", use_localization, "' in ['ground-truth'])"
-                		])
+				EqualsSubstitution(
+					LaunchConfiguration("use_localization_mode"),
+					"ground-truth",
+				)
 			),
 		),
 		IncludeLaunchDescription(
@@ -198,10 +198,10 @@ def generate_launch_description() -> LaunchDescription:
 				"use_sim_time": LaunchConfiguration("use_sim_time"),
 			}.items(),
 			condition=IfCondition(
-				PythonExpression(["'", mode, "' in ['simulation', 'companion', 'hil', 'robot']",
-                      	" and ",
-					"('", use_localization, "' in ['wheel'])"
-                		])
+				EqualsSubstitution(
+					LaunchConfiguration("use_localization_mode"),
+					"wheel",
+				)
 			),
 		),
 		#endregion
