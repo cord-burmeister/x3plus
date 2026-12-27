@@ -973,7 +973,7 @@ planner_server:
       # with either A* or Dij. expansions. It is largely equivalent to its counterpart in ROS 1 Navigation. 
       # The Navfn planner assumes a circular robot (or a robot that can be approximated as circular for the purposes 
       # of global path planning) and operates on a weighted costmap.
-      plugin: "nav2_navfn_planner/NavfnPlanner" # In Iron and older versions, "/" was used instead of "::"
+      plugin: "nav2_navfn_planner::NavfnPlanner" # In Iron and older versions, "/" was used instead of "::"
       # Tolerance in meters between requested goal pose and end of path.
       tolerance: 0.5
       # Whether to use A*. If false, uses Dijkstra’s expansion.
@@ -1018,15 +1018,15 @@ behavior_server:
     # Enabled behavior plugin IDs available to the BT navigator.
     behavior_plugins: ["spin", "backup", "drive_on_heading", "assisted_teleop", "wait"]
     spin:
-      plugin: "nav2_behaviors/Spin"
+      plugin: "nav2_behaviors::Spin"
     backup:
-      plugin: "nav2_behaviors/BackUp"
+      plugin: "nav2_behaviors::BackUp"
     drive_on_heading:
-      plugin: "nav2_behaviors/DriveOnHeading"
+      plugin: "nav2_behaviors::DriveOnHeading"
     wait:
-      plugin: "nav2_behaviors/Wait"
+      plugin: "nav2_behaviors::Wait"
     assisted_teleop:
-      plugin: "nav2_behaviors/AssistedTeleop"
+      plugin: "nav2_behaviors::AssistedTeleop"
     # Local planning frame for recovery behaviors.
     global_frame: odom
     robot_base_frame: base_footprint

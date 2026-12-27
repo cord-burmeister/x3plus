@@ -1,6 +1,8 @@
 # Nav2 MPPI Parameter Reference
 
-Source config: `config/nav2_params-MPPIController.yaml`
+Source configs:
+- `config/nav2_params-MPPIController.yaml` (Jazzy+)
+- `config/nav2_params-MPPIController-humble.yaml` (Humble)
 
 This reference documents the configured parameters with:
 - short description
@@ -13,6 +15,7 @@ Notes:
 - "Default" means typical Nav2 plugin default from upstream docs/source, which can vary by ROS distro.
 - Some parameters are required by configuration (no meaningful default).
 - Units: distances in meters, angles in radians, time in seconds unless noted.
+- Planner plugin class name separators are distro-specific for Nav2 pluginlib loading (`::` on Jazzy+, `/` on Humble-era configs).
 
 ## AMCL (`amcl.ros__parameters`)
 

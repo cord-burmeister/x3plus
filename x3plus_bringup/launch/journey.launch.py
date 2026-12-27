@@ -51,6 +51,12 @@ def generate_launch_description() -> LaunchDescription:
 	mode = LaunchConfiguration("mode")
 	use_case = LaunchConfiguration("use_case")
 	use_localization_mode = LaunchConfiguration("use_localization_mode")
+	ros_distro = os.environ.get("ROS_DISTRO", "").lower()
+	nav2_params_filename = (
+		"nav2_params-MPPIController-humble.yaml"
+		if ros_distro == "humble"
+		else "nav2_params-MPPIController.yaml"
+	)
 
 
 
@@ -97,7 +103,7 @@ def generate_launch_description() -> LaunchDescription:
 			description='Full path to map file to load'),
 		DeclareLaunchArgument(
 			'params_file',
-			default_value=PathJoinSubstitution([FindPackageShare('x3plus_nav2'), 'config', 'nav2_params-MPPIController.yaml']),
+			default_value=PathJoinSubstitution([FindPackageShare('x3plus_nav2'), 'config', nav2_params_filename]),
 			description='Full path to the Nav2 parameters file'),
     	DeclareLaunchArgument(
 			'frontier_explore_config_file',
@@ -122,6 +128,9 @@ def generate_launch_description() -> LaunchDescription:
 	]
 
 	launch_actions = [
+		LogInfo(
+			msg=f"Using Nav2 params file '{nav2_params_filename}' for ROS_DISTRO='{ros_distro or 'unset'}'."
+		),
 
 		#region Validation of enum arguments
 		OpaqueFunction(
