@@ -29,6 +29,12 @@ def generate_launch_description():
     bringup_dir = get_package_share_directory('nav2_bringup')
     launch_dir = os.path.join(bringup_dir, 'launch')
     pkg_nav2 = get_package_share_directory('x3plus_nav2')
+    ros_distro = os.environ.get('ROS_DISTRO', '').lower()
+    nav2_params_filename = (
+        'nav2_params-humble.yaml'
+        if ros_distro == 'humble'
+        else 'nav2_params.yaml'
+    )
 
     declare_use_sim_time_cmd = DeclareLaunchArgument(
         'use_sim_time',
@@ -57,7 +63,7 @@ def generate_launch_description():
 
     declare_params_file_cmd = DeclareLaunchArgument(
         'params_file',
-        default_value=os.path.join(pkg_nav2, 'config', 'nav2_params.yaml'),
+        default_value=os.path.join(pkg_nav2, 'config', nav2_params_filename),
         description='Full path to the ROS2 parameters file to use for all launched nodes')
 
     declare_autostart_cmd = DeclareLaunchArgument(

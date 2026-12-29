@@ -102,6 +102,12 @@ def generate_launch_description():
     pkg_gazebo = get_package_share_directory('x3plus_gazebo')
     world_package = get_package_share_directory("aws_robomaker_small_house_world")
     world_file = PathJoinSubstitution([world_package, "worlds", "small_house.world"])
+    ros_distro = os.environ.get('ROS_DISTRO', '').lower()
+    nav2_params_filename = (
+        'nav2_params-MPPIController-humble.yaml'
+        if ros_distro == 'humble'
+        else 'nav2_params-MPPIController.yaml'
+    )
 #endregion 
 
 #region  Create the launch configuration variables
@@ -194,7 +200,7 @@ def generate_launch_description():
 
     declare_params_file_cmd = DeclareLaunchArgument(
         'params_file',
-        default_value=os.path.join(pkg_home, 'config', 'nav2_params-MPPIController.yaml'),
+        default_value=os.path.join(pkg_home, 'config', nav2_params_filename),
         description='Full path to the ROS2 parameters file to use for all launched nodes')
 
 
